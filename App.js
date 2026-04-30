@@ -1,20 +1,20 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
+import LoginClinicaScreen from './src/screens/LoginClinicaScreen';
+import CadastroClinicaScreen from './src/screens/CadastroClinicaScreen';
+import DashboardClinicaScreen from './src/screens/DashboardClinicaScreen';
+
+const Stack = createStackNavigator();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="LoginClinica" screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="LoginClinica" component={LoginClinicaScreen} />
+        <Stack.Screen name="CadastroClinica" component={CadastroClinicaScreen} />
+        <Stack.Screen name="DashboardClinica" component={DashboardClinicaScreen} />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
